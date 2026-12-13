@@ -34,9 +34,9 @@
       color: #ede6d6;
     }
 
-    /* 手機直式優先，桌機維持 420px 直式舞台、兩側純黑 */
+    /* 手機左右貼緊螢幕邊緣，桌機維持 420px 直式舞台、兩側純黑 */
     .portrait-stage {
-      width: min(100vw, calc((100dvh - 96px) * 0.5625));
+      width: 100vw;
       max-width: 420px;
       height: 100vh;
       height: 100dvh;
@@ -48,32 +48,38 @@
       overflow: hidden;
     }
 
-    /* ==================== 頂部狀態欄（無垂直分隔線、真正置中、三位數安全留白） ==================== */
+    /* ==================== 頂部狀態欄（浮壓於天花板上，固定比例錨點防偏移） ==================== */
     .desk-topbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
       width: 100%;
       height: 48px;
-      background: #120f0d;
-      border-bottom: 1px solid #292524;
-      padding: 0 12px;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      flex-shrink: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(18, 15, 13, 0.92) 0%,
+        rgba(18, 15, 13, 0.62) 72%,
+        rgba(18, 15, 13, 0) 100%
+      );
       z-index: 20;
       user-select: none;
     }
 
     /* 左區：第 N 天 ＋ 極簡天氣符號並排 */
     .topbar-day-block {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
       display: flex;
       flex-direction: row;
       align-items: center;
       gap: 6px;
       line-height: 1.15;
-      min-width: 0;
     }
     .topbar-day-title {
-      font-size: 13.5px;
+      font-size: 15px;
       font-weight: 700;
       color: #f5f0e6;
       letter-spacing: 0.04em;
@@ -81,9 +87,12 @@
       white-space: nowrap;
     }
 
-    /* 中區：3 顆圓角小方塊（鎖在頂欄正中央，不靠硬推負數） */
+    /* 中區：3 顆圓角小方塊（鎖定在原本視覺位置，不隨螢幕拉寬右偏） */
     .topbar-time-slots {
-      transform: translateX(-25px);
+      position: absolute;
+      left: 41%;
+      top: 50%;
+      transform: translate(-50%, -50%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -107,20 +116,16 @@
       border: 1px solid rgba(245, 240, 230, 0.26);
     }
 
-    /* 右區：雙環小圓幣＋金額 ＋ 精巧歇息按鈕 */
-    .topbar-right-group {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 73px;
-      min-width: 0;
-    }
-
+    /* 錢幣區（鎖定起點位置，多位數時自然向右延伸） */
     .topbar-money {
+      position: absolute;
+      left: 60%;
+      top: 50%;
+      transform: translateY(-50%);
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 12px;
+      font-size: 13.5px;
       font-weight: 600;
       color: #f5f0e6;
       letter-spacing: 0.02em;
@@ -148,17 +153,22 @@
       border-radius: 9999px;
       background-color: #f5f0e6;
     }
+
     /* 右上角圓框下一天按鈕 */
     .topbar-rest-btn {
-      width: 26px;                        /* ← 1. 圓框直徑大小（想大一點可改 28px 或 30px） */
-      height: 26px;                       /* ←    寬高保持相同就會是正圓 */
-      border-radius: 9999px;              /* ←    變成正圓形 */
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background-color: rgba(24, 20, 17, 0.85);      /* ← 2. 圓框底色（要全透明可改 transparent） */
-      border: 1.3px solid rgb(255, 255, 254);   /* ← 3. 圓框外圈線顏色與粗細 */
-      color: #fefdfc;                                /* ← 4. 中間三角形的顏色（暖金） */
+      background-color: rgba(24, 20, 17, 0.85);
+      border: 1.3px solid rgb(255, 255, 254);
+      color: #fefdfc;
       padding: 0;
       cursor: pointer;
       flex-shrink: 0;
@@ -172,18 +182,8 @@
     }
 
     .topbar-rest-btn:active {
-      transform: scale(0.92);
+      transform: translateY(-50%) scale(0.92);
     }
-
-    .topbar-rest-btn:hover {
-      color: #f5f0e6;                /* ← 滑鼠移過去時變亮 */
-    }
-
-    .topbar-rest-btn:active {
-      transform: scale(0.92);
-    }
-
-    
 
     /* 開場 0.5 秒黑底鋼筆尖過場 */
     #intro-splash {
@@ -231,11 +231,11 @@
       letter-spacing: 0.28em;
     }
 
-    /* 頂部與底部雙橫欄等高，中間視軌扣掉 96px */
+    /* 頂欄已浮壓在最上方，視軌僅扣掉底部導航欄 48px */
     .track {
       display: flex;
       width: 300%;
-      height: calc(100% - 96px);
+      height: calc(100% - 48px);
       transform: translateX(-33.3333%);
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -249,18 +249,18 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 12px;
+      padding: 54px 12px 12px;
       overflow: hidden;
     }
 
-    /* 統一書桌底圖 */
+    /* 統一書桌底圖（高度變矮時優先裁切上方天花板，同時保留窗框上緣空間） */
     .desk-img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
+      object-position: center 60%;
       z-index: 0;
       pointer-events: none;
     }
@@ -288,14 +288,14 @@
       pointer-events: none;
     }
 
-    /* 挖空玻璃的田字窗框圖層 */
+    /* 挖空玻璃的田字窗框圖層（與底圖使用完全相同的裁切基準） */
     .window-frame-overlay {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
+      object-position: center 60%;
       z-index: 2;
       pointer-events: none;
     }
@@ -317,12 +317,12 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 2px 7px;
+      padding: 3px 9px;
       border-radius: 9999px;
       background: rgba(14, 11, 9, 0.78);
       border: 1px solid rgba(196, 158, 102, 0.42);
       color: #e6d7b9;
-      font-size: 10px;
+      font-size: 12px;
       letter-spacing: 0.08em;
       white-space: nowrap;
       pointer-events: none;
@@ -348,9 +348,9 @@
       background: rgba(12, 10, 9, 0.9);
       border: 1px solid rgba(168, 132, 86, 0.45);
       border-radius: 6px;
-      padding: 8px 12px;
-      font-size: 11.5px;
-      line-height: 1.55;
+      padding: 9px 13px;
+      font-size: 13.5px;
+      line-height: 1.6;
       color: #e7dec8;
       text-align: center;
       opacity: 0;
@@ -395,7 +395,7 @@
       background: linear-gradient(to bottom, #1b1612, #120f0c);
       border-top: 1px solid rgba(196, 158, 102, 0.55);
       border-radius: 14px 14px 0 0;
-      padding: 14px 16px 20px;
+      padding: 16px 18px 22px;
       max-height: 78%;
       display: flex;
       flex-direction: column;
@@ -426,16 +426,16 @@
     <!-- 開場 0.5 秒黑底標誌過場 -->
     <div id="intro-splash">
       <img src="assets/logo_pen.jpg" onerror="this.style.display='none'" alt="霧都日報" class="w-20 h-20 object-contain" />
-      <div class="text-2xl font-bold text-white tracking-[0.28em] ml-[0.28em]">霧都日報</div>
+      <div class="text-3xl font-bold text-white tracking-[0.28em] ml-[0.28em]">霧都日報</div>
     </div>
 
     <!-- 換日全黑過場遮罩 -->
     <div id="day-transition-overlay" class="hidden pointer-events-none">
-      <p id="day-transition-line1" class="typewriter-line text-stone-200 text-lg"></p>
-      <p id="day-transition-line2" class="typewriter-line text-amber-300/90 text-base font-bold"></p>
+      <p id="day-transition-line1" class="typewriter-line text-stone-200 text-xl"></p>
+      <p id="day-transition-line2" class="typewriter-line text-amber-300/90 text-lg font-bold"></p>
     </div>
-    <!-- ==================== 【頂部狀態欄：無分隔線、圓角小方塊 vs 雙環圓幣、三位數安全空間】 ==================== -->
-    <!-- ==================== 【頂部狀態欄：第 N 天 ＋ 天氣符號 | 3 方塊 | 圓幣 ＋ 歇息】 ==================== -->
+
+    <!-- ==================== 【頂部狀態欄：浮壓在天花板上 | 第 N 天 ＋ 天氣符號 | 3 方塊 | 圓幣 | 下一天】 ==================== -->
     <header class="desk-topbar">
       <!-- 1. 左區：第 N 天 ＋ 極簡天氣符號（點擊可望向窗外） -->
       <div class="topbar-day-block">
@@ -443,22 +443,21 @@
         <button id="ui-weather-icon" onclick="inspectWindowWeather()" class="weather-icon-btn" title="望向窗外" aria-label="今日天氣"></button>
       </div>
 
-      <!-- 2. 中區：3 顆圓角小方塊時間刻度（鎖在正中央） -->
+      <!-- 2. 中區：3 顆圓角小方塊時間刻度 -->
       <div id="top-time-slots" class="topbar-time-slots" title="今日剩餘行動格" aria-label="剩餘行動格"></div>
 
-      <!-- 3. 右區：純白雙環圓幣 ＋ 金額 ＋ 無月亮歇息按鈕 -->
-      <div class="topbar-right-group">
-        <div class="topbar-money" title="持有先令">
-          <span class="coin-ring-icon" aria-hidden="true"></span>
-          <span id="ui-money">12</span>
-        </div>
-
-        <button onclick="promptAdvanceNextDay()" class="topbar-rest-btn" title="結束這一天" aria-label="進入次日">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M7 4.5v15l13-7.5-13-7.5z"/>
-          </svg>
-        </button>
+      <!-- 3. 錢幣區：純白雙環圓幣 ＋ 金額 -->
+      <div class="topbar-money" title="持有先令">
+        <span class="coin-ring-icon" aria-hidden="true"></span>
+        <span id="ui-money">12</span>
       </div>
+
+      <!-- 4. 右上角：下一天按鈕 -->
+      <button onclick="promptAdvanceNextDay()" class="topbar-rest-btn" title="結束這一天" aria-label="進入次日">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M7 4.5v15l13-7.5-13-7.5z"/>
+        </svg>
+      </button>
     </header>
 
     <!-- ==================== 【三折左右滑動視軌】 ==================== -->
@@ -466,30 +465,30 @@
 
       <!-- 0：左頁 — 收藏與檔案 -->
       <section class="panel bg-[#0d0b0a]">
-        <div class="ui-box p-3.5 h-full flex flex-col justify-between gap-2.5 text-xs overflow-hidden">
+        <div class="ui-box p-3.5 h-full flex flex-col justify-between gap-2.5 text-sm overflow-hidden">
           <div class="flex justify-between items-center border-b border-stone-800 pb-2 shrink-0">
             <div>
-              <h2 class="text-sm font-bold gold-text">收藏與檔案</h2>
-              <p class="text-[10px] text-stone-400 mt-0.5">書架格層與已刊登稿件紀錄</p>
+              <h2 class="text-base font-bold gold-text">收藏與檔案</h2>
+              <p class="text-xs text-stone-400 mt-0.5">書架格層與已刊登稿件紀錄</p>
             </div>
-            <div class="text-right text-[11px] text-stone-300 space-y-0.5">
+            <div class="text-right text-[13px] text-stone-300 space-y-0.5">
               <div>成稿：<b id="ui-articles" class="text-amber-200">0</b> 篇</div>
               <div>藏品：<b id="ui-item-count" class="gold-text">0</b> 件</div>
             </div>
           </div>
 
-          <div class="flex gap-1.5 shrink-0 text-[11px]" id="collection-filter-bar">
-            <button onclick="setCollectionFilter('all')" data-filter="all" class="px-2 py-1 rounded bg-amber-900/50 text-amber-200 border border-amber-700/70">全部</button>
-            <button onclick="setCollectionFilter('秘器')" data-filter="秘器" class="px-2 py-1 rounded bg-black/40 text-stone-400 border border-stone-800">秘器</button>
-            <button onclick="setCollectionFilter('古董')" data-filter="古董" class="px-2 py-1 rounded bg-black/40 text-stone-400 border border-stone-800">古董</button>
-            <button onclick="setCollectionFilter('紀念')" data-filter="紀念" class="px-2 py-1 rounded bg-black/40 text-stone-400 border border-stone-800">紀念</button>
+          <div class="flex gap-1.5 shrink-0 text-[13px]" id="collection-filter-bar">
+            <button onclick="setCollectionFilter('all')" data-filter="all" class="px-2.5 py-1 rounded bg-amber-900/50 text-amber-200 border border-amber-700/70">全部</button>
+            <button onclick="setCollectionFilter('秘器')" data-filter="秘器" class="px-2.5 py-1 rounded bg-black/40 text-stone-400 border border-stone-800">秘器</button>
+            <button onclick="setCollectionFilter('古董')" data-filter="古董" class="px-2.5 py-1 rounded bg-black/40 text-stone-400 border border-stone-800">古董</button>
+            <button onclick="setCollectionFilter('紀念')" data-filter="紀念" class="px-2.5 py-1 rounded bg-black/40 text-stone-400 border border-stone-800">紀念</button>
           </div>
 
           <div id="collection-list" class="flex-1 overflow-y-auto thin-scroll space-y-2 pr-0.5">
             <p class="text-stone-500 italic py-6 text-center">書架與抽屜裡還空蕩蕩的。</p>
           </div>
 
-          <div class="pt-2 border-t border-stone-800 flex justify-between items-center text-[11px] text-stone-400 shrink-0">
+          <div class="pt-2 border-t border-stone-800 flex justify-between items-center text-[13px] text-stone-400 shrink-0">
             <span id="ui-loan-status"></span>
             <button onclick="promptResetSave()" class="text-red-400/85 hover:text-red-300 underline cursor-pointer">重設存檔</button>
           </div>
@@ -505,7 +504,7 @@
 
         <div id="window-whisper"></div>
 
-        <div class="desk-hotspot" style="top: 6%; left: 23%; width: 54%; height: 53%;" onclick="inspectWindowWeather()" title="望向窗外"></div>
+        <div id="hotspot-window" class="desk-hotspot" style="top: 16.3%; left: 26%; width: 47%; height: 44.3%;" onclick="inspectWindowWeather()" title="望向窗外"></div>
 
         <div id="hotspot-notebook" class="desk-hotspot" style="top: 68%; left: 7%; width: 26%; height: 12%;" onclick="openNotebookSheet()" title="翻閱線索手記">
           <span class="hotspot-tag" style="top: -8px; left: 6px;">手記</span>
@@ -524,7 +523,7 @@
         </div>
 
         <div class="absolute bottom-2 left-2.5 right-2.5 z-10 flex items-center justify-center px-3 py-1.5 rounded-lg bg-[#120f0d]/82 border border-stone-800/80 backdrop-blur-sm">
-          <p id="desk-hint-text" class="text-[11px] text-stone-300 truncate">
+          <p id="desk-hint-text" class="text-[13px] text-stone-300 truncate">
             點桌上報紙、手記、信箋或沾水筆互動
           </p>
         </div>
@@ -532,17 +531,17 @@
 
       <!-- 2：右頁 — 霧城與走私 -->
       <section class="panel bg-[#0d0b0a]">
-        <div class="ui-box p-3.5 h-full flex flex-col justify-between gap-2 text-xs overflow-hidden">
+        <div class="ui-box p-3.5 h-full flex flex-col justify-between gap-2 text-sm overflow-hidden">
           <div class="flex items-center justify-between border-b border-stone-800 pb-2 shrink-0">
             <div class="flex gap-1.5">
-              <button id="right-subtab-city" onclick="switchRightSubtab('city')" class="px-2.5 py-1 rounded bg-amber-800/80 text-stone-950 font-bold text-xs cursor-pointer">
+              <button id="right-subtab-city" onclick="switchRightSubtab('city')" class="px-2.5 py-1 rounded bg-amber-800/80 text-stone-950 font-bold text-[13.5px] cursor-pointer">
                 霧城街區
               </button>
-              <button id="right-subtab-smuggle" onclick="switchRightSubtab('smuggle')" class="px-2.5 py-1 rounded bg-black/40 text-stone-300 border border-stone-800 text-xs cursor-pointer">
+              <button id="right-subtab-smuggle" onclick="switchRightSubtab('smuggle')" class="px-2.5 py-1 rounded bg-black/40 text-stone-300 border border-stone-800 text-[13.5px] cursor-pointer">
                 東區走私行
               </button>
             </div>
-            <span class="text-[10px] text-stone-400">遠程僅加車資</span>
+            <span class="text-xs text-stone-400">遠程僅加車資</span>
           </div>
 
           <div id="right-view-city" class="flex-1 overflow-y-auto thin-scroll space-y-2 pr-0.5"></div>
@@ -552,11 +551,11 @@
 
     </main>
 
-    <!-- ==================== 【底部導航欄】 ==================== -->
-    <nav class="h-[48px] w-full bg-[#120f0d] border-t border-stone-800 px-2 flex justify-around items-center text-xs shrink-0 z-20 select-none">
-      <button onclick="goSlide(0)" id="tab-0" class="text-stone-400 hover:text-amber-300 cursor-pointer py-2 px-2">← 收藏與檔案</button>
-      <button onclick="goSlide(1)" id="tab-1" class="gold-text font-bold cursor-pointer py-2 px-2">● 出租屋書桌</button>
-      <button onclick="goSlide(2)" id="tab-2" class="text-stone-400 hover:text-amber-300 cursor-pointer py-2 px-2">霧城與走私 →</button>
+    <!-- ==================== 【底部導航欄（位置完全不動，僅放大字體）】 ==================== -->
+    <nav class="h-[48px] w-full bg-[#120f0d] border-t border-stone-800 px-2 flex justify-around items-center text-[13.5px] shrink-0 z-20 select-none">
+      <button onclick="goSlide(0)" id="tab-0" class="text-stone-400 hover:text-amber-300 cursor-pointer py-2 px-1.5">← 收藏與檔案</button>
+      <button onclick="goSlide(1)" id="tab-1" class="gold-text font-bold cursor-pointer py-2 px-1.5">● 出租屋書桌</button>
+      <button onclick="goSlide(2)" id="tab-2" class="text-stone-400 hover:text-amber-300 cursor-pointer py-2 px-1.5">霧城與走私 →</button>
     </nav>
 
     <!-- ==================== 【紙墨底部彈窗】 ==================== -->
@@ -564,12 +563,12 @@
       <div id="ink-sheet-card" onclick="event.stopPropagation()">
         <div class="flex justify-between items-center border-b border-stone-800/90 pb-2 shrink-0">
           <div>
-            <div id="ink-sheet-kicker" class="text-[10px] tracking-[0.18em] text-amber-500/90 uppercase"></div>
-            <h3 id="ink-sheet-title" class="text-sm font-bold text-amber-100 mt-0.5"></h3>
+            <div id="ink-sheet-kicker" class="text-xs tracking-[0.18em] text-amber-500/90 uppercase"></div>
+            <h3 id="ink-sheet-title" class="text-base font-bold text-amber-100 mt-0.5"></h3>
           </div>
-          <button onclick="closeInkSheet()" class="w-7 h-7 rounded-full bg-stone-900/90 border border-stone-700 text-stone-400 hover:text-white flex items-center justify-center text-sm cursor-pointer">✕</button>
+          <button onclick="closeInkSheet()" class="w-8 h-8 rounded-full bg-stone-900/90 border border-stone-700 text-stone-400 hover:text-white flex items-center justify-center text-base cursor-pointer">✕</button>
         </div>
-        <div id="ink-sheet-body" class="overflow-y-auto thin-scroll space-y-2.5 text-xs text-stone-300 leading-relaxed pr-0.5"></div>
+        <div id="ink-sheet-body" class="overflow-y-auto thin-scroll space-y-2.5 text-sm text-stone-300 leading-relaxed pr-0.5"></div>
         <div id="ink-sheet-footer" class="pt-1 flex flex-col gap-2 shrink-0"></div>
       </div>
     </div>
@@ -606,8 +605,8 @@
       for (let i = 0; i < 3; i++) {
         const btn = document.getElementById(`tab-${i}`);
         btn.className = i === currentSlide
-          ? "gold-text font-bold cursor-pointer py-2 px-2"
-          : "text-stone-400 hover:text-amber-300 cursor-pointer py-2 px-2";
+          ? "gold-text font-bold cursor-pointer py-2 px-1.5"
+          : "text-stone-400 hover:text-amber-300 cursor-pointer py-2 px-1.5";
       }
       if (currentSlide === 0 && typeof renderCollectionUI === "function") renderCollectionUI();
       if (currentSlide === 2 && typeof renderCityAndShopUI === "function") renderCityAndShopUI();
@@ -715,21 +714,54 @@
     (function initWindowWeatherCanvas() {
       const canvas = document.getElementById("weather-canvas");
       const panel = canvas ? canvas.parentElement : null;
+      const deskImg = panel ? panel.querySelector(".desk-img") : null;
+      const winHotspot = document.getElementById("hotspot-window");
       if (!canvas || !panel) return;
       const ctx = canvas.getContext("2d");
 
+      // 原圖（desk_bg.webp）內的窗戶精準比例座標，需與 CSS object-position: center 60% 保持一致
+      const imgWinBox = { x: 0.26, y: 0.163, w: 0.47, h: 0.443 };
+      const imgObjPosX = 0.5;
+      const imgObjPosY = 0.60;
+
       let w = 0, h = 0;
+
+      function getRenderedWinBox() {
+        const natW = (deskImg && deskImg.naturalWidth) ? deskImg.naturalWidth : 1080;
+        const natH = (deskImg && deskImg.naturalHeight) ? deskImg.naturalHeight : 1920;
+        const scale = Math.max(w / natW, h / natH);
+        const renderW = natW * scale;
+        const renderH = natH * scale;
+        const offsetX = (w - renderW) * imgObjPosX;
+        const offsetY = (h - renderH) * imgObjPosY;
+        return {
+          wx: offsetX + imgWinBox.x * renderW,
+          wy: offsetY + imgWinBox.y * renderH,
+          ww: imgWinBox.w * renderW,
+          wh: imgWinBox.h * renderH
+        };
+      }
+
       function resize() {
         const rect = panel.getBoundingClientRect();
         w = Math.max(1, Math.floor(rect.width));
         h = Math.max(1, Math.floor(rect.height));
         canvas.width = w;
         canvas.height = h;
+
+        if (winHotspot) {
+          const box = getRenderedWinBox();
+          winHotspot.style.left = `${box.wx}px`;
+          winHotspot.style.top = `${box.wy}px`;
+          winHotspot.style.width = `${box.ww}px`;
+          winHotspot.style.height = `${box.wh}px`;
+        }
       }
       resize();
+      if (deskImg && !deskImg.complete) {
+        deskImg.addEventListener("load", resize);
+      }
       window.addEventListener("resize", resize);
-
-      const winBox = { x: 0.26, y: 0.163, w: 0.47, h: 0.443 };
 
       const drops = Array.from({ length: 100 }, () => ({
         x: Math.random() * 420,
@@ -744,10 +776,7 @@
       function frame() {
         ctx.clearRect(0, 0, w, h);
 
-        const wx = winBox.x * w;
-        const wy = winBox.y * h;
-        const ww = winBox.w * w;
-        const wh = winBox.h * h;
+        const { wx, wy, ww, wh } = getRenderedWinBox();
 
         ctx.save();
         ctx.beginPath();
