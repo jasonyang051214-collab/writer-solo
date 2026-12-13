@@ -1,0 +1,107 @@
+// data/items.js - 怪誕物品與小傳庫（7～8 成尋常舊物＋2～3 成低調秘器）
+const ITEMS_POOL = [
+  {
+    id: "i01",
+    name: "停在 3:17 的黃銅懷錶",
+    category: "秘器",
+    isArtifact: true,
+    locationId: "loc_port",
+    caseId: "n01",
+    cost: 3,
+    value: 9,
+    hint: "錶殼沾著乾涸海鹽與焦油，晃動時沒有滴答聲。",
+    story: "船長總在起霧前校對這塊錶。如今擰緊發條，周圍的腳步聲卻像隔了一層毛玻璃。",
+    nightEcho: "抽屜裡的黃銅懷錶，今晚突然自己走動了三秒。"
+  },
+  {
+    id: "i02",
+    name: "燒焦的黃銅驗電管",
+    category: "秘器",
+    isArtifact: true,
+    locationId: "loc_academy",
+    caseId: "n02",
+    cost: 4,
+    value: 10,
+    hint: "管壁內側凝結著暗藍結晶，握在手裡帶著微麻與臭氧味。",
+    story: "學院地下實驗室流出的殘件，據說能測出空氣中「不該存在的重量」。",
+    nightEcho: "格架上的驗電管在黑暗中泛起一絲極淡的藍光。"
+  },
+  {
+    id: "i03",
+    name: "焦邊的劇院場記本",
+    category: "紀念",
+    isArtifact: true,
+    locationId: "loc_theatre",
+    caseId: "n03",
+    cost: 4,
+    value: 9,
+    hint: "書頁邊緣有火燎痕跡與松香氣味，末頁夾著乾枯玫瑰。",
+    story: "火災夜裡沒被燒完的筆記，寫滿了演員走位，卻多出一個從未排練過的角色。",
+    nightEcho: "場記本的書頁無風自動，停在了寫滿塗改痕跡的那一頁。"
+  },
+  {
+    id: "i04",
+    name: "滲著苦味的舊錫壺",
+    category: "古董",
+    isArtifact: false,
+    locationId: "loc_tavern",
+    caseId: "n04",
+    cost: 2,
+    value: 4,
+    hint: "壺底有刮痕，聞起來像陳年劣酒。",
+    story: "只是個普通酒壺，倒出來的茶卻總帶著一股說不出的鐵鏽味。",
+    nightEcho: ""
+  },
+  {
+    id: "i05",
+    name: "缺了一角的黑絨手套",
+    category: "紀念",
+    isArtifact: false,
+    locationId: "loc_blackmarket",
+    caseId: "",
+    cost: 2,
+    value: 3,
+    hint: "指尖磨得很薄，像是常翻閱硬紙板。",
+    story: "主人習慣戴著它寫信，墨水滲進纖維後，怎麼洗都洗不掉那點深藍。",
+    nightEcho: ""
+  },
+  {
+    id: "i06",
+    name: "打孔錯位的黃銅車票",
+    category: "紀念",
+    isArtifact: false,
+    locationId: "loc_station",
+    caseId: "",
+    cost: 2,
+    value: 3,
+    hint: "邊緣沾著鐵軌機油，印著不存在的深夜班次時間。",
+    story: "或許只是車站印刷機故障印出的廢票，但握在手心總覺得格外冰涼。",
+    nightEcho: ""
+  },
+  {
+    id: "i07",
+    name: "裂紋火漆銅印章",
+    category: "古董",
+    isArtifact: false,
+    locationId: "loc_cityhall",
+    caseId: "",
+    cost: 2,
+    value: 4,
+    hint: "印面刻著被刻意磨平的市政徽記，縫隙裡卡著暗紅封蠟。",
+    story: "舊檔案室淘汰下來的事務印章，蓋在紙上總會多出一道細細的裂痕。",
+    nightEcho: ""
+  },
+  {
+    id: "i08",
+    name: "泛黃的半張尋人啟事",
+    category: "紀念",
+    isArtifact: false,
+    locationId: "loc_detective",
+    caseId: "",
+    cost: 1,
+    value: 3,
+    hint: "背面用鉛筆寫著一串門牌號，墨跡被雨水暈開。",
+    story: "委託人最終沒有回來領回這份底稿，只留下這半張寫了一半的地址。",
+    nightEcho: ""
+  }
+];
