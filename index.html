@@ -185,7 +185,7 @@
       transform: translateY(-50%) scale(0.92);
     }
 
-    /* 開場 0.5 秒黑底鋼筆尖過場 */
+    /* 開場黑底鋼筆尖過場（等待資源與圖層解碼完成後淡出） */
     #intro-splash {
       position: absolute;
       inset: 0;
@@ -423,9 +423,9 @@
 <body class="flex justify-center items-center">
   <div class="portrait-stage">
 
-    <!-- 開場 0.5 秒黑底標誌過場 -->
+    <!-- 開場黑底標誌過場（等背景與資源載入完成才淡出） -->
     <div id="intro-splash">
-      <img src="assets/logo_pen.jpg" onerror="this.style.display='none'" alt="霧都日報" class="w-20 h-20 object-contain" />
+      <img src="assets/logo_pen.jpg" fetchpriority="high" decoding="sync" onerror="this.style.display='none'" alt="霧都日報" class="w-20 h-20 object-contain" />
       <div class="text-3xl font-bold text-white tracking-[0.28em] ml-[0.28em]">霧都日報</div>
     </div>
 
@@ -497,9 +497,9 @@
 
       <!-- 1：中頁 — 出租屋書桌 -->
       <section class="panel !p-0">
-        <img src="assets/desk_bg.webp" alt="出租屋書桌" class="desk-img" />
+        <img src="assets/desk_bg.webp" fetchpriority="high" decoding="sync" alt="出租屋書桌" class="desk-img" />
         <canvas id="weather-canvas"></canvas>
-        <img src="assets/window_frame.png" alt="" class="window-frame-overlay" />
+        <img src="assets/window_frame.png" fetchpriority="high" decoding="sync" alt="" class="window-frame-overlay" />
         <div class="desk-scrim"></div>
 
         <div id="window-whisper"></div>
@@ -587,17 +587,6 @@
     let touchStartX = 0;
     let touchStartY = 0;
     let whisperTimer = null;
-
-    setTimeout(() => {
-      const splash = document.getElementById("intro-splash");
-      if (splash) {
-        splash.classList.add("fade-out");
-        setTimeout(() => {
-          splash.classList.add("hidden");
-          splash.remove();
-        }, 350);
-      }
-    }, 500);
 
     function goSlide(idx) {
       currentSlide = Math.max(0, Math.min(2, idx));
@@ -694,7 +683,6 @@
 
       await wait(650);
 
-      // 趁畫面還全黑時，抽明日天氣並立刻把頂欄天數、天氣符號、3 格行動點全部換新
       rollNextDayWeather();
       if (typeof onMidpoint === "function") onMidpoint();
 
@@ -702,7 +690,6 @@
 
       await wait(900);
 
-      // 黑幕淡出時，頂欄與窗外天氣已經無縫換成新的一天
       overlay.classList.remove("is-visible");
       await wait(650);
       overlay.classList.add("hidden", "pointer-events-none");
@@ -719,7 +706,6 @@
       if (!canvas || !panel) return;
       const ctx = canvas.getContext("2d");
 
-      // 原圖（desk_bg.webp）內的窗戶精準比例座標，需與 CSS object-position: center 60% 保持一致
       const imgWinBox = { x: 0.26, y: 0.163, w: 0.47, h: 0.443 };
       const imgObjPosX = 0.5;
       const imgObjPosY = 0.60;
@@ -821,6 +807,68 @@
     })();
 
     initSoloGame();
+
+    // 在 Logo 過場期間同步預載並解碼底圖與樣式，全部就緒後才淡出進入遊戲
+    (function waitUntilGameReady() {
+      const MIN_SPLASH_MS = 550;
+      const MAX_WAIT_MS = 5000;
+
+      function preloadAndDecode(src) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.src = src;
+          const finish = () => {
+            if (img.decode) {
+              img.decode().then(resolve).catch(resolve);
+            } else {
+              resolve();
+            }
+          };
+          if (img.complete) {
+            finish();
+          } else {
+            img.onload = finish;
+            img.onerror = resolve;
+          }
+        });
+      }
+
+      const windowLoaded = new Promise((resolve) => {
+        if (document.readyState === "complete") {
+          resolve();
+        } else {
+          window.addEventListener("load", resolve, { once: true });
+        }
+      });
+
+      const minTimer = new Promise((resolve) => setTimeout(resolve, MIN_SPLASH_MS));
+      const maxTimeout = new Promise((resolve) => setTimeout(resolve, MAX_WAIT_MS));
+
+      const allAssetsReady = Promise.all([
+        windowLoaded,
+        preloadAndDecode("assets/desk_bg.webp"),
+        preloadAndDecode("assets/window_frame.png")
+      ]);
+
+      Promise.race([
+        Promise.all([minTimer, allAssetsReady]),
+        maxTimeout
+      ]).then(() => {
+        window.dispatchEvent(new Event("resize"));
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            const splash = document.getElementById("intro-splash");
+            if (splash) {
+              splash.classList.add("fade-out");
+              setTimeout(() => {
+                splash.classList.add("hidden");
+                splash.remove();
+              }, 350);
+            }
+          });
+        });
+      });
+    })();
   </script>
 </body>
 </html>
